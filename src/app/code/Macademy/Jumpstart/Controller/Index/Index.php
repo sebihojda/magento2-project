@@ -10,7 +10,6 @@ use Magento\Framework\View\Result\PageFactory;
 
 class Index implements HttpGetActionInterface
 {
-
     public function __construct(
         private PageFactory $pageFactory,
     ) {}

@@ -1,0 +1,96 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Macademy\Jumpstart\ViewModel\ProductList $viewModel */
+/** @var \Magento\Framework\Escaper $escaper */
+$viewModel = $block->getData('product_list_view_model');
+$products = $viewModel->getProducts();
+$categories = $viewModel->getCategories();
+?>
+
+<div class="product-list-container">
+    <h2><?= __('Our Products') ?></h2>
+
+    <?php if (!empty($categories)): ?>
+        <div class="categories-section">
+            <h3><?= __('Categories') ?></h3>
+            <ul class="category-list">
+                <?php foreach ($categories as $category): ?>
+                    <li class="category-item">
+                        <strong><?= $escaper->escapeHtml($category->getName()) ?></strong>
+                        (ID: <?= $escaper->escapeHtml($category->getId()) ?>)
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+
+    <?php if (!empty($products)): ?>
+        <div class="products-section">
+            <h3><?= __('Products') ?></h3>
+            <table class="product-table">
+                <thead>
+                <tr>
+                    <th><?= __('Product Name') ?></th>
+                    <th><?= __('Category') ?></th>
+                    <th><?= __('Price') ?></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($products as $product): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($product->getName()) ?></td>
+                        <td><?= $escaper->escapeHtml($product->getCategoryName()) ?></td>
+                        <td><?= $escaper->escapeHtml($viewModel->formatPrice($product->getPrice())) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php else: ?>
+        <p><?= __('No products found.') ?></p>
+    <?php endif; ?>
+</div>
+
+<style>
+    .product-list-container {
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .category-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .category-item {
+        background: #f0f0f0;
+        padding: 10px 20px;
+        border-radius: 5px;
+    }
+
+    .product-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .product-table th,
+    .product-table td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    .product-table th {
+        background-color: #f8f8f8;
+        font-weight: bold;
+    }
+
+    .product-table tr:hover {
+        background-color: #f5f5f5;
+    }
+</style>

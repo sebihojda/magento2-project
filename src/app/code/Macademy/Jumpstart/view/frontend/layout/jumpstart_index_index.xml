@@ -7,6 +7,12 @@
                   <argument name="welcome_message_view_model" xsi:type="object">Macademy\Jumpstart\ViewModel\WelcomeMessage</argument>
               </arguments>
             </block>
+
+            <block name="macademy_jumpstart_product_list" template="Macademy_Jumpstart::product-list.phtml">
+                <arguments>
+                    <argument name="product_list_view_model" xsi:type="object">Macademy\Jumpstart\ViewModel\ProductList</argument>
+                </arguments>
+            </block>
         </referenceContainer>
     </body>
 </page>
